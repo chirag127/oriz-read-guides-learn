@@ -1,0 +1,11 @@
+{
+  "topic": "learn",
+  "name": "Learning",
+  "summary": "Exams, study skills, science and space, books and reading.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "info",
+    "TIP": "tip",
+    "WARNING": "warning"
+  }
+}

@@ -1,0 +1,2 @@
+# MDX twins of the Markdown guides, written by scripts/oriz-md.mjs before each build.
+site/**/content/**/*.mdx
