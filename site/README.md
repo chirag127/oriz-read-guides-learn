@@ -17,10 +17,9 @@ Learning, science and culture blog hub at `https://oriz.in/blog/learn/`: exams, 
 | Lint | `pnpm lint` |
 | Tests | `pnpm test` |
 | Build | `pnpm build` |
-| JS budget | `pnpm check:budget` |
 
 Details are in `okf/site.md`. Agent rules are in `AGENTS.md`.
 
 ## License
 
-AGPL-3.0-or-later
+MIT

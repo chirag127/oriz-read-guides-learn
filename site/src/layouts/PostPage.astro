@@ -64,9 +64,9 @@ const components = { a: SmartLink, Callout, Chart, Mermaid, Term, ToolLink }
 >
   <div class="flex w-full flex-col lg:flex-row lg:gap-8">
     <HubSidebar category={post.category} toc={toc} />
-    <article class="min-w-0 flex-1" data-pagefind-body>
+    <article class="min-w-0 flex-1 break-words" data-pagefind-body>
       <div data-pagefind-ignore="all"><Breadcrumbs items={crumbItems(crumbs)} /></div>
-      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
+      <h1 class="text-balance text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
       <p class="mt-2 max-w-3xl text-lg text-muted-foreground">{post.description}</p>
       <p data-pagefind-ignore="all" class="mt-2 flex flex-wrap gap-x-4 text-sm text-muted-foreground">
         <span>{post.author}</span>
@@ -74,7 +74,7 @@ const components = { a: SmartLink, Callout, Chart, Mermaid, Term, ToolLink }
         <span>Updated <time datetime={post.updated}>{post.updated}</time></span>
         <span>{post.readingMinutes} min read</span>
       </p>
-      <div class="article-body"><Content components={components} /></div>
+      <div class="article-body oriz-reading"><Content components={components} /></div>
       {glossary.length > 0 && (
         <section aria-labelledby="post-glossary" data-pagefind-ignore="all" class="mt-10 rounded-lg border bg-card p-5">
           <h2 id="post-glossary" class="text-xl font-semibold">Key terms in this guide</h2>

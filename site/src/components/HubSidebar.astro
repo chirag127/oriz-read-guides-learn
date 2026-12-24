@@ -24,7 +24,7 @@ const groups = CATEGORIES.map((c) => {
 ---
 <Button id="hub-drawer-open" type="button" variant="outline" className="mb-4 lg:hidden" aria-controls="hub-side" aria-expanded="false">Topics and contents</Button>
 <div id="hub-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="hub-side" aria-label="Learn navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<aside id="hub-side" aria-label="Learn navigation" class="invisible fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 transition-transform motion-reduce:transition-none lg:visible lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
     <Button id="hub-drawer-close" type="button" variant="outline" size="sm">Close</Button>
@@ -56,9 +56,28 @@ const groups = CATEGORIES.map((c) => {
   (function () {
     var side = document.getElementById('hub-side'), bd = document.getElementById('hub-backdrop'), o = document.getElementById('hub-drawer-open'), c = document.getElementById('hub-drawer-close')
     if (!side || !o) return
-    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
+    function set(v) {
+      side.classList.toggle('-translate-x-full', !v)
+      side.classList.toggle('invisible', !v)
+      bd.classList.toggle('hidden', !v)
+      o.setAttribute('aria-expanded', String(v))
+      if (v) c.focus()
+      else o.focus()
+    }
     o.addEventListener('click', function () { set(true) })
     c.addEventListener('click', function () { set(false) })
     bd.addEventListener('click', function () { set(false) })
+    side.addEventListener('keydown', function (event) {
+      if (o.getAttribute('aria-expanded') !== 'true') return
+      if (event.key === 'Escape') { event.preventDefault(); set(false); return }
+      if (event.key !== 'Tab') return
+      var controls = Array.from(side.querySelectorAll('a[href], button, summary')).filter(function (el) { return el.getClientRects().length > 0 })
+      var first = controls[0], last = controls[controls.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    })
+    side.addEventListener('click', function (event) {
+      if (event.target.closest('a[href]') && o.getAttribute('aria-expanded') === 'true') set(false)
+    })
   })()
 </script>

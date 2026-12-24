@@ -447,12 +447,12 @@ export function renderReadmes(root) {
     '- A chart is a table after a hidden `<!-- chart: ... -->` comment. The site draws the chart from the table.',
     '- Links to oriz.in tools are normal links. Links between guides of one topic are relative links to the `.md` files.',
     '- `notAdvice` in the front matter shows the "General information, not advice" box on the site.',
-    '- The site build turns each guide into MDX with `node scripts/oriz-md.mjs mdx`. Those `.mdx` files are not committed.',
+    '- From the repository root, turn each guide into MDX with `node scripts/oriz-md.mjs mdx site`. The site build also generates these `.mdx` files; they are not committed.',
     '- This README and the topic READMEs are generated. CI fails when they are out of date.',
     '',
     '## License',
     '',
-    'AGPL-3.0-or-later. See [LICENSE](LICENSE).',
+    'MIT. See [LICENSE](LICENSE).',
     '',
   );
   out.set(join(root, 'README.md'), hub.join('\n'));

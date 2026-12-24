@@ -1,13 +1,28 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
+@import '@chirag127/oriz-shell/shell.css';
+
+/* Let the complete category navigation wrap inside the shared header. */
+@media (min-width: 48rem) {
+  [data-oriz-header] > div {
+    padding-block: 0.5rem;
+  }
+  [data-oriz-header] > div > nav {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  [data-oriz-header] > div > nav > ul {
+    flex-wrap: wrap;
+  }
+}
+
+/* Pagefind loads unlayered CSS after the site stylesheet. */
+#learn-search .pagefind-ui__search-input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
 
 html {
-  font-size: 18px;
   scroll-behavior: smooth;
-}
-body {
-  font-family: var(--font-sans);
-  line-height: 1.6;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -18,10 +33,9 @@ body {
 /* Article prose, kept small instead of shipping a typography plugin. */
 @layer components {
   .article-body {
-    font-size: 1rem;
-    line-height: 1.75;
     color: var(--foreground);
     max-width: 70ch;
+    margin-top: 2rem;
   }
   .article-body > * + * {
     margin-top: 1.1em;
@@ -88,7 +102,10 @@ body {
     padding: 0.1em 0.35em;
   }
   .article-body pre {
+    max-width: 100%;
     overflow-x: auto;
+    overflow-wrap: normal;
+    white-space: pre;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
     background: var(--muted);
@@ -99,6 +116,11 @@ body {
   .article-body pre code {
     background: transparent;
     padding: 0;
+    white-space: inherit;
+  }
+  .article-body :where(img, video, svg) {
+    max-width: 100%;
+    height: auto;
   }
   .article-body hr {
     border-color: var(--border);
@@ -130,5 +152,20 @@ body {
   }
   .article-body strong {
     font-weight: 600;
+  }
+  :where(a, button, summary, input):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  #learn-search {
+    --pagefind-ui-primary: var(--primary);
+    --pagefind-ui-text: var(--foreground);
+    --pagefind-ui-background: var(--background);
+    --pagefind-ui-border: var(--border);
+    --pagefind-ui-tag: var(--muted);
+    --pagefind-ui-border-radius: var(--radius-md);
+    --pagefind-ui-font: var(--font-sans);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }

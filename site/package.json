@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "Learning, science and culture blog hub on oriz.in: exams, study skills, English, languages, science and space, history, culture and festivals, books and reading.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.14.0"

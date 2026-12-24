@@ -12,14 +12,14 @@ const { post } = Astro.props
 const category = findCategory(post.category)
 const sub = findSubcategory(post.category, post.subcategory)
 ---
-<Card size="sm" className="h-full justify-between hover:bg-muted/50">
-  <CardContent>
+<Card size="sm" className="min-w-0 h-full justify-between break-words hover:bg-muted/50">
+  <CardContent className="grid gap-3">
     <div class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
       {post.type === 'pillar' && <Badge>Pillar guide</Badge>}
       {category && <a href={hubPath(`/${category.slug}/`)} class="hover:underline">{category.title}</a>}
       {sub && (<><span aria-hidden="true">/</span><a href={hubPath(`/${post.category}/${sub.slug}/`)} class="hover:underline">{sub.title}</a></>)}
     </div>
-    <h2 class="text-lg font-semibold leading-snug"><a href={hubPath(`/${post.slug}/`)} class="hover:underline">{post.title}</a></h2>
+    <h2 class="text-balance text-lg font-semibold leading-snug"><a href={hubPath(`/${post.slug}/`)} class="hover:underline">{post.title}</a></h2>
     <p class="line-clamp-3 text-sm text-muted-foreground">{post.description}</p>
   </CardContent>
   <CardFooter className="flex-wrap gap-x-3 border-t text-sm text-muted-foreground">

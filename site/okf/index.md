@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz blog learn knowledge
 description: Content layout, frontmatter contract, migration record and decisions for the learn hub (oriz.in/blog/learn/).
-license: "AGPL-3.0-or-later"
+license: "MIT"
 ---
 
 # Oriz blog learn knowledge

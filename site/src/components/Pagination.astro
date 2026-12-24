@@ -17,10 +17,10 @@ const href = (n: number) => hubPath(pageHref(baseHref, n))
     {currentPage > 1
       ? <a href={href(currentPage - 1)} class={buttonVariants({ variant: 'outline' })}>Previous</a>
       : <Button variant="outline" disabled>Previous</Button>}
-    <ol class="flex items-center gap-1">
+    <ol class="flex min-w-0 flex-wrap items-center gap-1">
       {pages.map((n) => (
         <li>
-          <a href={href(n)} aria-current={n === currentPage ? 'page' : undefined} class={buttonVariants({ variant: n === currentPage ? 'default' : 'outline', size: 'icon' })}>{n}</a>
+          <a href={href(n)} aria-label={`Page ${n}`} aria-current={n === currentPage ? 'page' : undefined} class={buttonVariants({ variant: n === currentPage ? 'secondary' : 'ghost', size: 'icon' })}>{n}</a>
         </li>
       ))}
     </ol>

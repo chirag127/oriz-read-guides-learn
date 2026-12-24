@@ -1,6 +1,7 @@
 ---
 import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
-import { Badge, badgeVariants } from '@chirag127/oriz-shell/ui/badge'
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button'
 import Breadcrumbs from '@chirag127/oriz-shell/Breadcrumbs.astro'
 import { crumbItems, type Crumb } from '~/lib/jsonld'
 import { paginate } from '~/lib/pagination'
@@ -27,16 +28,16 @@ const slice = paginate(posts, page, PAGE_SIZE)
 ---
 <div class="flex w-full flex-col lg:flex-row lg:gap-8">
   <HubSidebar category={category} />
-  <div class="min-w-0 flex-1">
+  <div class="min-w-0 flex-1 break-words">
     <Breadcrumbs items={crumbItems(crumbs)} />
-    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+    <h1 class="text-balance text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
     <p class="mt-2 max-w-3xl text-lg text-muted-foreground">{description}</p>
     {slice.totalPages > 1 && <p class="mt-1 text-sm text-muted-foreground">Page {slice.currentPage} of {slice.totalPages}</p>}
     {search && <Search />}
     {chips.length > 0 && (
       <nav aria-label="Topics" id="topics" class="mt-6 flex flex-wrap gap-2">
         {chips.map((c) => c.count > 0
-          ? <a href={c.href} class={`${badgeVariants({ variant: 'outline' })} h-7 px-3 text-sm`}>{c.label}<span class="text-xs tabular-nums text-muted-foreground">{c.count}</span></a>
+          ? <a href={c.href} class={`${buttonVariants({ variant: 'ghost' })} min-h-9 max-w-full rounded-[0.5rem] px-3 py-1 text-sm whitespace-normal`}>{c.label}<span class="text-xs tabular-nums text-muted-foreground">{c.count}</span></a>
           : <Badge variant="outline" className="h-7 border-dashed px-3 text-sm text-muted-foreground" title="Guides coming soon">{c.label}</Badge>)}
       </nav>
     )}

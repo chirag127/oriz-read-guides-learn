@@ -12,7 +12,7 @@ const popoverId = `term-${id}`
 {entry ? (
   <>
     <button type="button" popovertarget={popoverId} aria-describedby={popoverId} class="cursor-help border-b border-dotted border-current bg-transparent p-0 font-[inherit] text-inherit hover:text-foreground"><slot /></button>
-    <span id={popoverId} popover="auto" role="tooltip" class="m-auto max-w-sm rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg backdrop:bg-black/20">
+    <span id={popoverId} popover="auto" role="tooltip" class="m-auto max-w-[min(24rem,calc(100vw-2rem))] break-words rounded-lg border bg-popover p-4 text-sm text-popover-foreground shadow-lg backdrop:bg-black/20">
       <span class="block font-semibold">{entry.term}</span>
       <span class="block text-xs text-muted-foreground">{entry.short}</span>
       <span class="mt-2 block leading-relaxed">{entry.definition}</span>
