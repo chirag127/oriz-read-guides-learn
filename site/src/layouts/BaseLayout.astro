@@ -1,6 +1,6 @@
 ---
 import '~/styles/global.css'
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
 import type { JsonLdObject } from '~/lib/jsonld'
 import { hubPath, ORIGIN_URL, SITE_CONFIG } from '~/lib/site'
 import { CATEGORIES } from '~/lib/taxonomy'
@@ -55,7 +55,8 @@ const guide = {
   siteUrl={SITE_CONFIG.url}
   jsonLd={jsonLd}
   noindex={noindex}
-  name={SITE_CONFIG.name}
+  name="Oriz"
+  footer={{ name: SITE_CONFIG.name, blurb: "Plain-English guides to exams, study skills, languages, science, space, history, culture and reading. Free, with sources on every page.", home: { label: 'Oriz home', href: 'https://oriz.in/' }, legal: [{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }], license: 'MIT', sourceHref: 'https://github.com/chirag127', copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under ` }}
   homeHref={hubPath('/')}
   badge="LRN"
   section="Learn"
