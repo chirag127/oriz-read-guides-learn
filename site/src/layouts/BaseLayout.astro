@@ -38,6 +38,7 @@ const more = [
   { label: 'All oriz.in blogs', href: `${ORIGIN_URL}/blog/` },
   { label: 'Free tools', href: `${ORIGIN_URL}/tools/` },
   { label: 'Privacy policy', href: `${ORIGIN_URL}/legal/privacy/` },
+  { label: 'Third-party software notices', href: hubPath('/THIRD_PARTY_NOTICES.txt') },
   { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-learn' },
 ]
 const guide = {
@@ -61,11 +62,12 @@ const guide = {
   badge="LRN"
   section="Learn"
   nav={nav}
+  search={{ bundlePath: hubPath('/pagefind/') }}
   blurb="Plain-English guides to exams, study skills, languages, science, space, history, culture and reading. Free, with sources on every page."
   sectionTitle="Learn categories"
   links={nav}
   more={more}
-  credit="Content checked against official sources on the date shown on each page."
+  credit="Content checked against official sources on the date shown on each page. Checklist progress is stored in this browser across visits. Uncheck items to reset them, or clear this site's browser data to remove it."
   {...guide}
 >
   <link slot="head" rel="icon" type="image/svg+xml" href={hubPath('/favicon.svg')} />
